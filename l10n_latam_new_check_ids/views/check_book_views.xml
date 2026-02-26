@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_check_book_tree" model="ir.ui.view">
+        <field name="name">account.check.book.tree</field>
+        <field name="model">account.check.book</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="start_number"/>
+                <field name="last_number"/>
+                <field name="digit"/>
+                <field name="current_number"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_account_check_book_form" model="ir.ui.view">
+        <field name="name">account.check.book.form</field>
+        <field name="model">account.check.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="journal_id"/>
+                            <field name="start_number"/>
+                        </group>
+                        <group>
+                            <field name="digit"/>
+                            <field name="last_number"/>
+                            <field name="current_number" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checks">
+                            <field name="line_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="sequence_number"/>
+                                    <field name="check_number"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_check_book" model="ir.actions.act_window">
+        <field name="name">Check Books</field>
+        <field name="res_model">account.check.book</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="menu_account_check_book"
+        name="Check Books"
+        parent="account.menu_finance_payables"
+        action="action_account_check_book"
+        sequence="60"
+    />
+</odoo>
